@@ -4,7 +4,7 @@ A browser word game. You sit at a round table with three computer players and ta
 
 **Group members:** Matthias Ceus
 
-**Deployed URL:** ADD AFTER DEPLOYING
+**Deployed URL:** https://word-association-mc.vercel.app/
 
 ## Run locally
 Requires Node.js 18 or newer.
