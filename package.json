@@ -1,0 +1,9 @@
+{
+  "name": "word-association",
+  "version": "1.0.0",
+  "description": "A word association game played against a computer opponent",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" },
+  "dependencies": { "express": "^4.21.0" }
+}

@@ -1,0 +1,127 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Fredoka', system-ui, sans-serif;
+  color: #1d1b3a;
+  background: #2b2675;
+}
+
+/* Blurred, slowly panning background */
+.backdrop {
+  position: fixed;
+  inset: -20%;
+  z-index: -1;
+  filter: blur(40px);
+  background:
+    radial-gradient(circle at 20% 30%, #ff7ab6 0 14%, transparent 30%),
+    radial-gradient(circle at 75% 25%, #4fd1ff 0 12%, transparent 28%),
+    radial-gradient(circle at 60% 75%, #ffd166 0 14%, transparent 30%),
+    radial-gradient(circle at 25% 80%, #7cf29c 0 10%, transparent 26%),
+    #3a32a0;
+  animation: pan 18s ease-in-out infinite alternate;
+}
+@keyframes pan { to { transform: translate(8%, 6%) scale(1.1); } }
+@media (prefers-reduced-motion: reduce) { .backdrop { animation: none; } }
+
+main { display: flex; justify-content: center; padding: 24px 16px; }
+
+.card {
+  width: 100%;
+  max-width: 480px;
+  padding: 24px;
+  text-align: center;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 12px 40px #0004;
+}
+
+h1 { margin: 0; font-size: 2.2rem; }
+h2 { margin: 8px 0; font-size: 2.4rem; overflow-wrap: anywhere; }
+
+button, input, select { font: inherit; border-radius: 12px; }
+
+button {
+  width: 100%;
+  margin-top: 10px;
+  padding: 12px;
+  border: 2px solid #3a32a0;
+  background: #fff;
+  color: #3a32a0;
+  cursor: pointer;
+}
+button.primary, button[aria-pressed="true"] { background: #3a32a0; color: #fff; }
+button:disabled { opacity: 0.5; cursor: default; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #ff7ab6; }
+
+input, select { width: 100%; padding: 12px; border: 2px solid #c9c6ee; }
+label { display: block; margin: 12px 0 4px; text-align: left; }
+.hidden-label { position: absolute; left: -9999px; }
+
+.small { font-size: 0.9rem; color: #55527a; }
+
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 20px 0 0; }
+.stats dt { font-size: 0.75rem; color: #55527a; }
+.stats dd { margin: 0; font-size: 1.4rem; }
+
+.wide { max-width: 860px; }
+.error { color: #b00020; min-height: 1.2em; margin: 6px 0; }
+fieldset { border: 0; margin: 0; padding: 0; }
+legend { margin: 12px 0 4px; }
+.icons { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.icons button { width: 48px; margin: 0; padding: 6px; font-size: 1.5rem; }
+.icons button[aria-pressed="true"] { background: #ffd166; }
+button.link { border: 0; background: none; text-decoration: underline; font-size: 0.9rem; }
+
+.board { display: grid; gap: 20px; }
+@media (min-width: 720px) { .board { grid-template-columns: 1fr 1fr; } }
+
+.table { position: relative; width: 100%; max-width: 360px; aspect-ratio: 1; margin: 0 auto; }
+.table::before { content: ''; position: absolute; inset: 14%; border-radius: 50%; background: #f0effc; }
+.center { position: absolute; inset: 25%; display: flex; flex-direction: column; justify-content: center; }
+.center h2 { margin: 4px 0; font-size: 1.7rem; }
+.timer { font-size: 1.3rem; }
+
+.seat {
+  position: absolute;
+  width: 84px;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 0.8rem;
+}
+.seat .icon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  font-size: 1.8rem;
+  background: #fff;
+  border: 3px solid #c9c6ee;
+  border-radius: 50%;
+  transition: transform 0.2s;
+}
+.seat.active .icon { border-color: #ff7ab6; background: #ffe3f0; transform: scale(1.2); }
+.seat.out { opacity: 0.35; }
+
+.chat { display: flex; flex-direction: column; min-width: 0; }
+#log {
+  flex: 1;
+  height: 260px;
+  min-height: 180px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 10px;
+  list-style: none;
+  text-align: left;
+  border: 2px solid #c9c6ee;
+  border-radius: 12px;
+}
+#log li { padding: 3px 0; overflow-wrap: anywhere; }
+#log li.system { color: #55527a; font-size: 0.85rem; }
+#chat-form { display: flex; gap: 8px; }
+#chat-form input { flex: 1; min-width: 0; margin-top: 10px; }
+#chat-form button { width: auto; }
