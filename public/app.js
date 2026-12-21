@@ -36,7 +36,7 @@ function element(tag, text, className) {
 }
 
 function show(screen) {
-  for (const id of ['menu', 'game', 'results']) $(id).hidden = id !== screen;
+  for (const id of ['menu', 'rules', 'game', 'results']) $(id).hidden = id !== screen;
 }
 
 function drawIcons() {
@@ -283,6 +283,8 @@ $('menu-form').addEventListener('submit', (event) => {
   startMatch();
 });
 $('chat-form').addEventListener('submit', send);
+$('how-to-play').addEventListener('click', () => show('rules'));
+$('rules-back').addEventListener('click', showMenu);
 $('again').addEventListener('click', startMatch);
 $('to-menu').addEventListener('click', showMenu);
 $('quit').addEventListener('click', () => {

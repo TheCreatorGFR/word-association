@@ -68,6 +68,8 @@ label { display: block; margin: 12px 0 4px; text-align: left; }
 
 .wide { max-width: 860px; }
 .error { color: #b00020; min-height: 1.2em; margin: 6px 0; }
+.rules-list { padding-left: 24px; text-align: left; line-height: 1.5; }
+.rules-list li { margin: 10px 0; }
 fieldset { border: 0; margin: 0; padding: 0; }
 legend { margin: 12px 0 4px; }
 .icons { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
